@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ouvir o cartaz – Nobel da Física 2003</title>
+<style>
+:root{--bg:#fafafa;--fg:#111;--mut:#4a4a4a;--card:#fff;--line:#111;--hi:#ffe9a8;--btn:#111;--btnfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#f2f2f2;--mut:#b8b8b8;--card:#1c1c1c;--line:#f2f2f2;--hi:#5a4a10;--btn:#f2f2f2;--btnfg:#111;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--fg:#f2f2f2;--mut:#b8b8b8;--card:#1c1c1c;--line:#f2f2f2;--hi:#5a4a10;--btn:#f2f2f2;--btnfg:#111;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:2px solid var(--line);z-index:2}
+button,select{font:inherit;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+button.main{background:var(--btn);color:var(--btnfg);font-weight:700;font-size:26px;min-height:68px;flex:1 1 100%}
+button:focus-visible,select:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
+.msg{color:var(--mut);font-size:16px;margin:10px 0 0;min-height:22px}
+section{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+section h2{font-size:20px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.5px}
+section p{margin:0}
+section.on{outline:4px solid var(--hi)}
+.s.on{background:var(--hi)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ouve o cartaz</h1>
+<p class="sub">Prémio Nobel da Física 2003 · lido em voz alta, em português (cerca de 2 minutos). Toca em «Ouvir» para começar.</p>
+<div class="ctl">
+<button class="main" id="play" type="button">Ouvir</button>
+<button id="pause" type="button">Pausa</button>
+<button id="stop" type="button">Parar</button>
+<label for="rate" style="display:flex;gap:8px;align-items:center">Velocidade
+<select id="rate"><option value="0.85">Lenta</option><option value="1" selected>Normal</option><option value="1.15">Rápida</option></select></label>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<div id="txt"></div>
+</main>
+<script>
+var SECS=[
+["Nobel da Física 2003",["Prémio Nobel da Física 2003.","Alexei Abrikosov, Vitaly Ginzburg e Anthony Leggett.","Supercondutores e superfluidos: quando a matéria desafia o frio extremo.","E se a eletricidade nunca perdesse energia?"]],
+["O que fizeram?",["Criaram teorias que explicam dois estados extraordinários da matéria, a temperaturas próximas do zero absoluto, menos 273 graus Celsius: a supercondutividade e a superfluidez.","Em ambos, o frio faz a física quântica manifestar-se à escala do dia a dia."]],
+["Como funciona?",["Imagina um íman a pairar sobre um supercondutor: o material expulsa o campo magnético.","Num supercondutor, a eletricidade passa sem qualquer resistência e os eletrões movem-se em pares.","Ginzburg e Abrikosov explicaram o que acontece com campos magnéticos fortes: nos supercondutores do tipo dois, o campo entra em filamentos minúsculos, os vórtices, e o material continua a conduzir sem perdas.","Leggett explicou o hélio-3 líquido: abaixo de uma temperatura crítica torna-se superfluido e escoa sem atrito, porque os átomos também formam pares."]],
+["Qual o impacto?",["Estas teorias permitiram construir eletroímanes supercondutores muito potentes, usados em hospitais e em laboratórios, e mostraram como a matéria se comporta de forma coletiva à escala quântica.","A supercondutividade foi descoberta em 1911, mas só décadas depois teve explicação teórica.","Hoje, a ressonância magnética e o acelerador LHC dependem destes ímanes."]],
+["Quão frio é?",["Uma sala está a 20 graus. O gelo, a zero.","A Antártida chegou a menos 89 graus.","Um supercondutor de mercúrio funciona a menos 269 graus, e o espaço ronda os menos 270.","O hélio-3 superfluido é ainda mais frio do que o próprio espaço: está a apenas três milésimos de grau do zero absoluto, que é menos 273 vírgula 15 graus."]],
+["Linha do tempo",["Em 1911, descobre-se a supercondutividade.","Em 1950, Ginzburg e Landau propõem a sua teoria.","Em 1957, Abrikosov explica os supercondutores do tipo dois.","Nos anos 70, Leggett explica o hélio-3 superfluido.","Em 2003, os três recebem o Prémio Nobel."]],
+["Curiosidades",["Os trabalhos premiados são das décadas de 1950, de Ginzburg e Abrikosov, e de 1970, de Leggett: o prémio chegou 30 a 50 anos depois.","A teoria Ginzburg–Landau tem o nome de Lev Landau, que já tinha ganho o Nobel da Física em 1962, por outro trabalho.","Ginzburg tinha 87 anos quando recebeu o prémio."]],
+["Onde vejo isto hoje?",["Aparelhos de ressonância magnética nos hospitais, ímanes do acelerador LHC, no CERN, e comboios de levitação magnética."]]
+];
+var txt=document.getElementById('txt'),msg=document.getElementById('msg'),items=[],i=0,playing=false,voice=null;
+SECS.forEach(function(s){var sec=document.createElement('section'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=s[0];sec.appendChild(h);
+s[1].forEach(function(t){var sp=document.createElement('span');sp.className='s';sp.textContent=t+' ';p.appendChild(sp);items.push({el:sp,sec:sec,t:t})});sec.appendChild(p);txt.appendChild(sec)});
+var ok='speechSynthesis' in window;
+if(!ok){msg.textContent='Este navegador não consegue ler em voz alta. Lê o texto abaixo.'}
+function pick(){var v=window.speechSynthesis.getVoices();voice=null;
+for(var k=0;k<v.length;k++){if(v[k].lang&&v[k].lang.replace('_','-').toLowerCase()==='pt-pt'){voice=v[k];break}}
+if(!voice){for(var k=0;k<v.length;k++){if(v[k].lang&&v[k].lang.toLowerCase().indexOf('pt')===0){voice=v[k];break}}}}
+if(ok){pick();window.speechSynthesis.onvoiceschanged=pick}
+function mark(n){items.forEach(function(x,k){x.el.classList.toggle('on',k===n);x.sec.classList.toggle('on',k===n)});
+if(n>=0&&items[n])items[n].el.scrollIntoView({block:'center',behavior:'smooth'})}
+function say(){if(!playing||i>=items.length){playing=false;mark(-1);msg.textContent=i>=items.length?'Fim.':'';return}
+var u=new SpeechSynthesisUtterance(items[i].t);u.lang='pt-PT';if(voice)u.voice=voice;u.rate=parseFloat(document.getElementById('rate').value);
+u.onend=function(){i++;say()};u.onerror=function(e){if(e&&(e.error==='interrupted'||e.error==='canceled'))return;playing=false;mark(-1);msg.textContent='Toca em «Ouvir» para começar.'};mark(i);window.speechSynthesis.speak(u)}
+function start(){if(!ok)return;window.speechSynthesis.cancel();i=0;playing=true;
+msg.textContent=voice?'':'Não encontrei voz em português neste dispositivo; vai usar a voz por defeito.';say()}
+document.getElementById('play').onclick=start;
+if(ok){setTimeout(start,400)}
+document.getElementById('pause').onclick=function(){if(!ok)return;var s=window.speechSynthesis;if(s.paused){s.resume();this.textContent='Pausa'}else{s.pause();this.textContent='Continuar'}};
+document.getElementById('stop').onclick=function(){if(!ok)return;playing=false;window.speechSynthesis.cancel();mark(-1);document.getElementById('pause').textContent='Pausa'};
+</script>
+</body>
+</html>
